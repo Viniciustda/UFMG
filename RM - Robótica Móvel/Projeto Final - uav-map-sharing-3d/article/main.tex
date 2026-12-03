@@ -1,0 +1,427 @@
+% Author: Vinicius Trindade
+% Date: Nov 26, 2026
+% Purpose: Report the cooperative navigation method and simulation results in Portuguese.
+\documentclass[10pt,twocolumn]{article}
+\usepackage[a4paper,margin=1.8cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{boldline}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\setlength{\columnsep}{6mm}
+\raggedbottom
+\hypersetup{
+  pdftitle={Navegação cooperativa de VANTs com mapas 3D compartilhados e margem de segurança adaptativa},
+  pdfauthor={Vinicius Trindade Dias Abel e Gustavo Ferreira Dias}
+}
+
+\title{Navegação cooperativa de VANTs com mapas 3D compartilhados e margem de segurança adaptativa}
+\author{Vinicius Trindade Dias Abel \quad Gustavo Ferreira Dias\\[2pt]
+Departamento de Ciência da Computação, Universidade Federal de Minas Gerais}
+\date{Robótica Móvel, Prof. Douglas G. Macharet, segundo semestre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Três veículos aéreos não tripulados (VANTs) navegam até destinos
+distintos num ambiente 3D inicialmente desconhecido no CoppeliaSim. Cada
+VANT constrói um mapa de voxels a partir de um LiDAR 3D e pode planejar
+sobre os mapas dos colegas. Este trabalho compara o planejamento local, o
+compartilhamento direto de mapas e o compartilhamento com uma margem de segurança fixa ou com uma margem adaptativa ao erro de alinhamento. Numa simulação de
+uma estação de campo ao ar livre com compartilhamento direto, os três
+VANTs chegaram aos destinos em até 61,25 segundos simulados, e o
+simulador não detectou nenhum contato. Na última troca de mapas, a raiz
+do erro quadrático médio da distância entre os 2.255 centros de voxels
+ocupados do primeiro VANT e as superfícies da cena atingiu 0,107~m numa
+grade de 0,308~m. Em 24 ensaios de comparação em seis condições, os VANTs
+alcançaram 68 das 72 metas, com 18 de 18 no compartilhamento direto. As
+duas margens reduziram as paradas de 13 para oito em relação ao
+compartilhamento direto, e os mapas dos colegas elevaram o tempo de
+planejamento no computador em mais de 700\%. A margem adaptativa alcançou
+todas as metas com erro de alinhamento zero, condição em que a margem fixa
+alcançou duas de três, e empatou com a margem fixa nas cinco condições com
+erro injetado. Estas observações descrevem as geometrias e as magnitudes
+de erro testadas.
+
+\smallskip
+\noindent\textit{Palavras-chave} \quad navegação com múltiplos VANTs,
+LiDAR, mapas de voxels, compartilhamento de mapas, margem de segurança.
+\end{abstract}
+
+\section{Introdução}
+Um robô aéreo mede obstáculos em várias alturas, mas um único ponto de
+vista pode deixar passagens e faces de obstáculos fora do alcance do
+sensor. Um colega pode observar regiões que o robô ainda não enxerga. Se
+os referenciais das observações compartilhadas discordam, o receptor pode
+posicionar um obstáculo recebido dentro de um caminho fisicamente livre.
+Uma margem maior em torno dos obstáculos recebidos absorve esse
+deslocamento, mas também pode fechar um caminho no planejador.
+
+Este trabalho compara essas margens num controlador cinemático
+no CoppeliaSim, com destinos e mapas próprios para cada VANT. A pergunta
+do trabalho é se uma margem extra, derivada de limites declarados de
+posição e de guinada, altera a conclusão das missões, as paradas e o
+custo de planejamento em relação a uma margem fixa. O planejamento só
+local e o compartilhamento direto servem de estratégias de comparação.
+Uma missão gravada documenta o comportamento da navegação, e 24 ensaios
+registrados mostram os resultados sob mudanças na geometria da cena e
+no alinhamento.
+
+\section{Trabalhos relacionados}
+No DARPA Subterranean Challenge, a equipe CERBERUS empregou robôs com
+pernas e robôs aéreos na exploração de túneis e estruturas urbanas sem
+GPS. Os robôs construíram submapas e os enviaram a uma estação base para
+a otimização global \cite[Sec.~6.3, pp.~292--293]{cerberus}. Essa
+operação ilustra a necessidade prática de alinhar observações de pontos
+de vista diferentes, mas a fusão acontece numa estação central, enquanto
+neste trabalho cada VANT funde os mapas dos colegas a bordo e planeja
+sobre o resultado.
+
+O OctoMap representa o espaço livre, ocupado e não observado numa octree
+probabilística \cite{hornung2013}. Essa distinção orienta a grade de
+voxels determinística deste trabalho. Yamauchi define as fronteiras na
+divisa entre o espaço livre e o espaço inexplorado \cite{yamauchi1997}.
+O planejador deste trabalho leva o VANT a uma fronteira alcançável quando
+as células livres conhecidas não contêm uma rota completa até a meta. O
+NanoMap guarda medições 3D locais e considera a incerteza de pose nas
+consultas de proximidade \cite{florence2018}. Aqui a incerteza é um
+limite especificado para o alinhamento das cópias de voxels recebidas. O
+planejador executa o A* \cite{hart1968} sobre a grade que as células
+livres disponíveis definem.
+
+\section{Método}
+
+\subsection{Percepção local e troca de mapas}
+A simulação posiciona três modelos de quadricóptero do próprio
+CoppeliaSim em faixas igualmente espaçadas. Cada VANT carrega o modelo de
+LiDAR VPL-16 do CoppeliaSim. Um retorno dentro do alcance marca o voxel
+do ponto final como ocupado e os voxels atravessados como livres. Um
+feixe sem retorno dentro do alcance marca os voxels atravessados como
+livres até o alcance do LiDAR. As células sem observação
+permanecem desconhecidas, e uma célula marcada como ocupada não volta a ser livre. A etapa de mapeamento transforma cada leitura do LiDAR para o referencial do mundo com a pose do sensor no instante da leitura. Ela também descarta os retornos que caem no volume do corpo de um colega, para que o colega não apareça como obstáculo no mapa.
+
+O modelo original mede 0,4101~m de largura. Nos ensaios de comparação, a
+aresta \textit{h} da grade vale um quarto dessa largura, cerca de
+0,1025~m. O alcance do LiDAR vale dez larguras, ou 40\textit{h}, e as duas proporções são convenções do projeto. O simulador avança em passos de 0,05~s, e uma
+varredura do LiDAR a 5~Hz dura quatro passos. Depois da varredura
+inicial e de cada intervalo seguinte de quatro passos, o controlador
+troca os conjuntos locais de voxels livres e ocupados. Um único processo Python faz a troca em memória, e cada VANT envia o mapa aos outros dois. Cada receptor guarda só a versão mais recente do mapa de cada colega e monta o próprio mapa combinado. Para isso, o receptor gira e translada o mapa recebido em torno da posição do VANT emissor e depois leva as células transformadas para a própria grade. Quando uma célula recebida conflita com a observação do próprio VANT, vale a observação própria. A pose do simulador que
+alimenta o controlador permanece exata, enquanto os mapas recebidos
+carregam o deslocamento de alinhamento injetado.
+
+\subsection{Estratégias de margem}
+Todas as estratégias mantêm as dimensões medidas do corpo e o mesmo
+planejador. O planejamento local considera só o mapa do próprio VANT. O
+compartilhamento direto acrescenta os mapas recebidos. Para cada célula
+ocupada vinda de um colega, as três estratégias de compartilhamento
+consideram o deslocamento entre o centro transformado da célula e o
+centro dela na grade do receptor, além do deslocamento que a rotação causa em cada voxel. As estratégias fixa e adaptativa somam mais uma margem à distância horizontal e vertical exigida em torno de cada uma dessas células. A
+comparação fixa a margem extra da estratégia fixa em \textit{h}. A margem
+extra adaptativa vale
+\begin{equation}
+\mathrm{m(r)} = \mathrm{B_t} + 2\mathrm{r}\,\mathrm{sen}(\mathrm{B_{yaw}}\mbox{/}2)\mbox{,}
+\label{eq:margin}
+\end{equation}
+em que \(\mathrm{B_t}\) é o limite de translação, \(\mathrm{B_{yaw}}\) é
+o limite de guinada em radianos e \(\mathrm{r}\) é a distância horizontal
+entre a posição do VANT emissor e o centro do voxel. O termo de
+guinada equivale à corda que a maior rotação permitida descreve nesse
+raio. A desigualdade triangular soma esse deslocamento ao limite de
+translação. Com erro declarado zero, a margem extra adaptativa vale zero.
+
+\subsection{Execução e monitoramento da rota}
+O A* expande seis vizinhos alinhados aos eixos, com a distância Manhattan
+como heurística, e planeja por voxels livres confirmados. Quando o A* não
+encontra rota até a meta, uma busca separada escolhe uma fronteira
+alcançável próxima da meta. Passos consecutivos na mesma direção formam
+um segmento de voo. O VANT se move nos três eixos, mas em um eixo
+por vez, e o corpo não inclina nem oscila durante o movimento.  A velocidade máxima nominal equivale a um voxel por varredura
+completa, cerca de 0,513~m/s nos ensaios de comparação. O perfil de cada segmento mantém a aceleração nominal de 0,13~m/s$^2$, medida no modelo dinâmico original do drone.
+
+Antes de comandar o movimento, o controlador confere o segmento planejado
+contra o mapa de planejamento e o próximo movimento curto contra as
+próprias observações. Cada VANT também reserva o espaço que vai ocupar no próximo passo, e quando dois movimentos entram em conflito, o VANT de maior identificador espera. Depois de cada passo, o
+simulador verifica contato com o chão, com os obstáculos da cena e com os
+outros VANTs. Uma parada pode interromper um movimento de imediato.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.32\textwidth}
+  \centering
+  \includegraphics[height=37mm]{field_station_camera.png}\\
+  (a) Câmera do simulador
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}
+  \centering
+  \includegraphics[height=37mm]{field_station_overhead_map.png}\\
+  (b) Mapa do VANT~1 visto de cima
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+  \centering
+  \includegraphics[height=37mm]{field_station_voxel_map.png}\\
+  (c) Mapa 3D do VANT~1
+\end{minipage}
+\caption{Estação de campo aos 30,60~s da missão, na versão 154 do mapa.
+(a) Vista da câmera do simulador com os feixes do LiDAR que tiveram
+retorno. (b) Mapa combinado do VANT~1 visto de cima, em que cada coluna
+recebe a cor do voxel ocupado mais alto acima do solo, e o losango marca
+um destino. (c) Voxels ocupados do mapa combinado do VANT~1 em 3D, sem a
+camada do solo. Azul-petróleo, laranja e roxo indicam voxels que só os
+VANTs 1, 2 e 3 observaram, cinza escuro indica voxels de várias fontes e
+as linhas finas indicam as trajetórias.}
+\label{fig:station}
+\end{figure*}
+
+\section{Avaliação}
+A demonstração gravada roda a cena com oclusão com compartilhamento direto e
+erro injetado zero. Cada VANT parte do centro da própria faixa, com a
+meta cinco larguras de drone à frente e um obstáculo de duas larguras de
+altura no meio do caminho.
+
+A comparação cruza quatro estratégias com seis condições, com três VANTs
+por ensaio e um limite de 35~s simulados por missão. A cena aberta não
+tem obstáculos. A cena de várias alturas posiciona obstáculos de uma,
+duas e três larguras de drone de altura nas faixas. A cena com oclusão também tem variantes com obstáculo largo e com partida deslocada. Os obstáculos
+largos medem 2,5 larguras de drone e deixam um vão nominal de 1,5 largura
+entre obstáculos vizinhos. A partida deslocada fica um voxel ao lado do
+centro original da faixa. As quatro estratégias compartilham as mesmas
+partidas, metas e obstáculos dentro de cada condição.
+
+Cinco condições injetam uma translação de meio voxel e uma guinada que
+desloca um ponto em meio voxel no alcance do LiDAR. Os limites
+declarados igualam esses deslocamentos. A condição restante tem erro de
+translação e de guinada zero. Uma chegada conta como sucesso se o
+simulador não relata contato. O tempo simulado da missão, a distância do
+centro do corpo, as paradas, as chamadas ao planejador e o tempo de
+planejamento no computador descrevem cada voo. Uma parada é uma interrupção que as verificações de segurança ou a reserva de espaço impõem a um voo, e
+as chamadas ao planejador contam o plano inicial e todos os planos
+seguintes. O tempo de planejamento no computador soma o tempo de relógio
+da montagem do mapa combinado e das chamadas ao planejador de cada VANT. Um
+ensaio por condição e estratégia produz uma comparação determinística. Os
+resultados dos VANTs de um mesmo ensaio compartilham uma simulação e
+podem apresentar correlação.
+
+Os quatro ensaios com oclusão e erro zero rodaram de novo, com o registro
+individual de cada voo. Uma demonstração separada de estação de campo
+acontece num terreno de 12,2~m por 9,9~m com muros, árvores, rochas,
+tanques de armazenamento e um abrigo. Cada destino fica 18 larguras de
+drone (7,38~m) à frente da partida, além do alcance de 4,10~m do
+LiDAR. Essa demonstração roda numa grade mais grossa (0,308~m), com velocidade máxima de 1,54~m/s, compartilhamento direto e limite de 90~s por
+missão. Os ensaios de comparação mantêm a grade de 0,103~m.
+
+Na estação de campo, a avaliação reconstruiu a ocupação do VANT~1 na
+última troca e exportou as malhas de triângulos estáticas do simulador em
+coordenadas do mundo. Para cada centro distinto de voxel ocupado, a
+avaliação mediu a menor distância euclidiana até qualquer ponto desses
+triângulos. Essa métrica segue a direção da reconstrução para a
+referência da avaliação de mapeamento de Vizzo et al.
+\cite[Sec.~IV-B, eq.~2]{vizzo}, com uma malha contínua como referência. A
+estatística dá peso um a cada voxel representado. A distância mede a
+posição das superfícies observadas, e a cobertura das regiões não vistas
+exige uma avaliação separada.
+
+\section{Resultados}
+
+\subsection{Missão gravada com oclusão}
+A missão gravada completou as três metas sem contato. Cada VANT chegou
+após 23,05~s de tempo simulado, percorreu 3,426~m, registrou uma parada e
+duas decisões de planejamento e recebeu mapas dos dois colegas. Cada
+centro do corpo se afastou até 0,666~m para o lado da faixa de partida e
+ficou entre 0,410 e 0,461~m de altura. Cada planejador encontrou uma rota
+completa na partida e replanejou aos 8,25~s, e a nova rota afastou o
+desvio um voxel a mais do centro da faixa.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.32\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{efficiency_stops.pdf}\\
+  (a) Paradas
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{efficiency_planner_calls.pdf}\\
+  (b) Chamadas ao planejador
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{efficiency_planning_time.pdf}\\
+  (c) Tempo de planejamento
+\end{minipage}
+\caption{Paradas e chamadas ao planejador nas 18 missões de cada
+estratégia e tempo médio de planejamento por VANT no computador}
+\label{fig:efficiency}
+\end{figure*}
+
+\subsection{Missão na estação de campo}
+Os três VANTs alcançaram as metas atribuídas. Os VANTs 1, 2 e 3
+percorreram 10,89, 8,38 e 9,00~m, chegaram aos 61,25, 34,30 e 39,30
+segundos simulados e registraram duas, zero e uma parada de segurança,
+nessa ordem. O simulador não detectou nenhum contato. O sistema encerrou
+a missão aos 61,30~s, depois de 307 trocas de mapa, em que cada VANT enviou o mapa aos outros dois. A última troca aconteceu aos 61,20~s. Aos 30,60~s, o mapa
+combinado do VANT~1 já reunia obstáculos que só os colegas tinham
+observado (Figura~\ref{fig:station}).
+O erro de seguimento da referência do corpo ficou em zero durante todo
+esse voo cinemático, porque o simulador aplicou a posição
+comandada a cada passo. A localização a bordo de uma aeronave física
+exigiria uma estimativa de pose independente.
+
+O último mapa combinado do VANT~1 continha 2.255 células
+ocupadas. As distâncias entre os centros e as superfícies tiveram mediana
+de 0,091~m, raiz do erro quadrático médio (RMS) de 0,107~m e percentil 95
+de 0,155~m. As superfícies mais próximas foram o chão ou o pavimento para
+1.453 células (RMS de 0,113~m) e as estruturas da estação para 802
+células (RMS de 0,097~m). Essas distâncias incluem o deslocamento que
+vem da representação de cada célula ocupada pelo próprio centro. Uma
+verificação separada sobre os 638.350 retornos aceitos até essa troca
+encontrou um RMS de 0,158~m entre o retorno e o centro do voxel. O
+deslocamento máximo possível do centro é metade da diagonal do voxel, ou
+0,266~m nessa grade.
+
+
+\subsection{Quatro ensaios pareados com erro de alinhamento zero}
+Só a margem fixa bloqueou uma rota nos ensaios repetidos com erro zero
+(Tabela~\ref{tab:matched}). Os planejamentos local, direto e adaptativo
+produziram os mesmos tempos de chegada e as mesmas distâncias. Com a margem fixa, o VANT~3 parou aos 5,20~s. A célula atual dele estava livre e
+a próxima posição de referência passou na verificação local, mas o
+segmento planejado falhou na margem exigida em torno de uma célula ocupada vinda do
+VANT~1. Aos 5,25~s o planejador não encontrou rota segura, depois de o
+VANT~3 percorrer 0,634~m. Essas contagens de chegada reproduzem a linha
+de erro zero dos ensaios de comparação.
+
+\input{tables/matched}
+
+\subsection{Comparação das estratégias}
+A comparação das estratégias indicou que o compartilhamento direto
+completou mais missões, e os registros por ensaio em
+\texttt{results/evaluation/} guardam as contagens da
+Tabela~\ref{tab:completion}. O compartilhamento direto completou as 18
+missões, e o simulador não relatou contato nas 72 missões. A estratégia
+local perdeu uma meta na condição de obstáculo largo, em que o VANT
+esgotou o tempo sem a visão do vão que os colegas tinham. As duas
+estratégias de margem perderam uma meta na condição de várias alturas,
+porque os obstáculos recebidos inflados não deixaram rota segura. No caso
+de erro zero, a margem adaptativa alcançou as três metas e a margem fixa alcançou duas. As duas margens produziram as mesmas contagens de chegada
+em cada uma das cinco condições com erro injetado.
+
+\input{tables/completion}
+
+Dentro da comparação, os resultados de eficiência indicaram que as
+margens trocaram tempo de planejamento por menos paradas
+(Figura~\ref{fig:efficiency}). As duas estratégias de margem registraram
+oito paradas contra 13 no compartilhamento direto, uma redução de
+38,46\%, e contra 21 no planejamento local, uma redução de 61,9\%. A margem extra mantém os segmentos planejados mais longe dos obstáculos
+recebidos, e por isso menos movimentos falham nas verificações de
+segurança durante o voo. A margem adaptativa registrou as mesmas paradas
+e chamadas ao planejador que a margem fixa. Os mapas dos colegas
+elevaram o tempo médio de planejamento por VANT no computador em 778,85\%
+no compartilhamento direto, 736,1\% na margem fixa e 753,53\% na margem
+adaptativa em relação ao planejamento local, porque cada plano
+transforma e verifica as células recebidas. A distância média por
+chegada ficou entre 3,23 e 3,28~m nas quatro estratégias.
+
+
+\section{Discussão e conclusão}
+A missão gravada demonstra a troca de mapas, o replanejamento e os
+desvios laterais simultâneos com três VANTs simulados. A comparação
+sugere que os mapas dos colegas podem ajudar no caso de obstáculo largo
+e que os obstáculos recebidos inflados podem impedir a escolha de uma
+rota no caso de várias alturas. O comportamento com erro zero concorda
+com a Equação~\ref{eq:margin}, já que a regra fixa continua a inflar os
+obstáculos dos colegas quando o alinhamento declarado é exato. As duas
+margens reduziram as paradas em relação ao compartilhamento direto, mas
+os resultados não trazem evidência de vantagem da margem adaptativa sobre
+a margem fixa em chegadas, paradas ou chamadas ao planejador sob erro
+injetado.
+
+O planejamento e as verificações de segmento acumulados na missão
+gravada levaram de 43,58 a 49,23~s por VANT no relógio do computador. O
+CoppeliaSim avança em passos sincronizados, e por isso esses tempos
+ficam separados dos 23,05~s de voo simulado. Os totais medidos descrevem
+essa execução numa única estação de trabalho.
+
+Esses resultados dependem de hipóteses fortes, e a simulação representa
+um caso ideal, distante do mundo real. Cada VANT recebe a pose exata do
+simulador, o LiDAR mede sem ruído, a comunicação entrega todos os mapas
+sem perda nem atraso e a cena permanece estática. O voo é cinemático, porque o controlador original do Quadcopter atingiu só
+cerca de 0,14~m/s de pico, passou até 3~cm do ponto nas curvas e levou
+208~s de relógio para 30~s de voo simulado. Assim, o drone segue a rota
+sem erro de seguimento e sem a inclinação que um quadrirrotor real sofre
+ao acelerar. A estratégia adaptativa conhece o tamanho exato do erro de
+alinhamento, porque o limite declarado iguala o erro injetado, e os
+testes cobrem uma única magnitude de erro, com um ensaio por combinação.
+O planejador também confirma só a linha central da rota, e parte do volume do corpo pode cruzar espaço desconhecido. Por isso, os
+resultados descrevem o comportamento nessas cenas e nessas condições, e
+não garantem o mesmo desempenho num voo real.
+
+Os trabalhos futuros buscam aproximar a simulação do mundo real. O
+primeiro passo é adotar um modelo de drone com dinâmica completa e um
+controlador que reproduza a resposta de um quadrirrotor físico. O
+segundo é trocar a pose do simulador por uma estimativa a bordo, como a
+odometria LiDAR-inercial, e derivar o limite da margem adaptativa da
+incerteza desse estimador, em vez de declará-lo. O terceiro é considerar
+erros e incertezas em todo o sistema, com ruído no LiDAR, atualização
+probabilística do mapa, perda e atraso na comunicação e várias
+magnitudes de erro de alinhamento. Ensaios repetidos com partidas e
+cenas diferentes permitiriam então uma comparação estatística entre as
+estratégias.
+
+\section*{Reprodutibilidade}
+\raggedright
+O comando \texttt{python3 run\_project.py}, na raiz do repositório, abre
+o CoppeliaSim, cria a cena, executa a missão com oclusão e compartilhamento
+direto e grava o resultado em \texttt{results/swarm\_navigation.json}. O
+script \texttt{scripts/run\_evaluation.py} roda os 24 ensaios de
+comparação e grava os registros em \texttt{results/evaluation/}. Para
+achar o simulador, o código procura uma única instalação
+\texttt{CoppeliaSim*} com o arquivo \texttt{coppeliaSim.sh} em
+\texttt{\textasciitilde/Aplicativos} e
+\texttt{\textasciitilde/Desktop/RoboticaMovel}. A opção
+\texttt{--coppelia-root} ou a variável de ambiente
+\texttt{COPPELIA\_ROOT} indicam outra pasta. O README do repositório
+detalha a instalação e os comandos.
+
+\begin{thebibliography}{6}
+\raggedright
+\bibitem{hornung2013}
+A. Hornung, K. M. Wurm, M. Bennewitz, C. Stachniss, and W. Burgard.
+OctoMap: An Efficient Probabilistic 3D Mapping Framework Based on
+Octrees. \emph{Autonomous Robots}, 34, 189--206, 2013.
+\href{https://doi.org/10.1007/s10514-012-9321-0}{doi:10.1007/s10514-012-9321-0}.
+
+\bibitem{yamauchi1997}
+B. Yamauchi. A Frontier-Based Approach for Autonomous Exploration.
+\emph{Proc. IEEE Int. Symp. Computational Intelligence in Robotics
+and Automation}, 146--151, 1997.
+\href{https://doi.org/10.1109/CIRA.1997.613851}{doi:10.1109/CIRA.1997.613851}.
+
+\bibitem{florence2018}
+P. R. Florence, J. Carter, J. Ware, and R. Tedrake.
+NanoMap: Fast, Uncertainty-Aware Proximity Queries with Lazy Search
+Over Local 3D Data. \emph{Proc. IEEE Int. Conf. Robotics and
+Automation}, 7631--7638, 2018.
+\href{https://doi.org/10.1109/ICRA.2018.8463195}{doi:10.1109/ICRA.2018.8463195}.
+
+\bibitem{hart1968}
+P. E. Hart, N. J. Nilsson, and B. Raphael.
+A Formal Basis for the Heuristic Determination of Minimum Cost Paths.
+\emph{IEEE Trans. Systems Science and Cybernetics}, 4(2), 100--107, 1968.
+\href{https://doi.org/10.1109/TSSC.1968.300136}{doi:10.1109/TSSC.1968.300136}.
+\bibitem{cerberus}
+M. Tranzatto et al. CERBERUS: Autonomous legged and aerial robotic
+exploration in the Tunnel and Urban Circuits of the DARPA Subterranean
+Challenge. \emph{Field Robotics}, 2, 274--324, 2022.
+\href{https://doi.org/10.55417/fr.2022011}{doi:10.55417/fr.2022011}.
+
+\bibitem{vizzo}
+I. Vizzo, X. Chen, N. Chebrolu, J. Behley, and C. Stachniss.
+Poisson Surface Reconstruction for LiDAR Odometry and Mapping.
+\emph{Proc. IEEE Int. Conf. Robotics and Automation}, 5624--5630, 2021.
+\href{https://doi.org/10.1109/ICRA48506.2021.9562069}{doi:10.1109/ICRA48506.2021.9562069}.
+\end{thebibliography}
+\end{document}

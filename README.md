@@ -19,6 +19,10 @@ Each folder is one course. Folder names keep the original course name in Portugu
 | **[Entity Search](RI%20-%20Recupera%C3%A7%C3%A3o%20de%20Informa%C3%A7%C3%A3o/RC%20-%20Entity%20Search/)** | Ranks 4.6M entities for natural language queries with BM25, query expansion, dense retrieval, cross-encoder re-ranking and learning to rank. | Information Retrieval | Python |
 | **[Web crawler](RI%20-%20Recupera%C3%A7%C3%A3o%20de%20Informa%C3%A7%C3%A3o/TP%201%20-%20Web%20Crawler/)** | Multithreaded crawler that respects robots.txt, balances requests between hosts and stores pages in WARC files. | Information Retrieval | Python |
 | **[DQN for Lunar Lander](AR%20-%20Aprendizado%20por%20Refor%C3%A7o/TP%20-%20DQN%20Lunar%20Lander/)** | Deep Q-Network written from scratch, hyperparameter search and comparison with Stable Baselines3. | Reinforcement Learning | Python, PyTorch |
+| **[Drone swarm with shared 3D maps](RM%20-%20Rob%C3%B3tica%20M%C3%B3vel/Projeto%20Final%20-%20uav-map-sharing-3d/)** | Three drones share LiDAR voxel maps to reach their goals in an unknown 3D scene, with an adaptive safety margin for map alignment errors. | Mobile Robotics | Python, CoppeliaSim |
+| **[Robot tournament with reinforcement learning](PSR%20-%20Projeto%20de%20Sistemas%20Rob%C3%B3ticos/Projeto%20Final/)** | Sumo, soccer and capture the flag robots in ROS: PPO policies trained from scratch compared with hand-written state machines. | Robotic Systems Design | Python, ROS, PPO |
+| **[Exploration and mapping](RM%20-%20Rob%C3%B3tica%20M%C3%B3vel/TP%203/)** | A robot explores static and dynamic scenes and builds an occupancy grid map from laser readings. | Mobile Robotics | Python, CoppeliaSim |
+| **[KdVan](EI%20-%20Empreendimentos%20em%20Inform%C3%A1tica/KdVan/)** | School van app for parents and drivers with live tracking, absence notices and optimized routes. | Entrepreneurship in Computing | TypeScript, React Native, Supabase |
 | **[Serverless runtime](CN%20-%20Computa%C3%A7%C3%A3o%20em%20Nuvem/TP%203%20-%20Serverless/)** | Serverless functions on Kubernetes, a metrics dashboard and a custom serverless runtime backed by Redis. | Cloud Computing | Python, Redis, Kubernetes |
 | **[Recommendation API on Kubernetes](CN%20-%20Computa%C3%A7%C3%A3o%20em%20Nuvem/TP%202%20-%20DevOps/)** | Playlist recommendation service deployed on Kubernetes with continuous delivery through Argo CD. | Cloud Computing | Python, Docker, Kubernetes |
 | **[Contra-Diction](DJD%20-%20Desenvolvimento%20de%20Jogos%20Digitais/TP%20Final%20-%20Contra-Diction/)** | Team game: 2D action platformer about an astronaut lost on an alien planet. | Digital Game Development | C++, SDL2, OpenGL |
@@ -62,6 +66,9 @@ Each folder is one course. Folder names keep the original course name in Portugu
 | [PPAM - Proteção da Privacidade em Aprendizado de Máquina](PPAM%20-%20Prote%C3%A7%C3%A3o%20da%20Privacidade%20em%20Aprendizado%20de%20M%C3%A1quina/) | Privacy Protection in Machine Learning | 2026/1 | Python, Flower, scikit-learn |
 | [RI - Recuperação de Informação](RI%20-%20Recupera%C3%A7%C3%A3o%20de%20Informa%C3%A7%C3%A3o/) | Information Retrieval | 2026/1 | Python |
 | [RSF - Redes Sem Fio](RSF%20-%20Redes%20Sem%20Fio/) | Wireless Networks | 2026/1 | C++, ns-3, Python |
+| [EI - Empreendimentos em Informática](EI%20-%20Empreendimentos%20em%20Inform%C3%A1tica/) | Entrepreneurship in Computing | 2026/2 | TypeScript, React Native, Supabase |
+| [PSR - Projeto de Sistemas Robóticos](PSR%20-%20Projeto%20de%20Sistemas%20Rob%C3%B3ticos/) | Robotic Systems Design | 2026/2 | Arduino, C++, Python, ROS |
+| [RM - Robótica Móvel](RM%20-%20Rob%C3%B3tica%20M%C3%B3vel/) | Mobile Robotics | 2026/2 | Python, CoppeliaSim |
 
 ## Notes
 

@@ -1,0 +1,41 @@
+{
+  "fonte": "resultados/resolucao_010/dados.npz",
+  "sha256_fonte": "9f7aff0900dfc97b16f0202ca4f1e7df9b29964547442d572bf11fe8e76fd13a",
+  "varreduras": 1501,
+  "raios": 342228,
+  "resultados": [
+    {
+      "celula_m": 0.01,
+      "dimensoes_grid": [
+        2000,
+        2000
+      ],
+      "celulas_observadas": 830121,
+      "area_observada_m2": 83.0121,
+      "celulas_ocupadas": 9901,
+      "tempo_mapeamento_s": 6.037787156000377
+    },
+    {
+      "celula_m": 0.1,
+      "dimensoes_grid": [
+        200,
+        200
+      ],
+      "celulas_observadas": 8727,
+      "area_observada_m2": 87.27000000000001,
+      "celulas_ocupadas": 554,
+      "tempo_mapeamento_s": 3.1689246579999235
+    },
+    {
+      "celula_m": 0.5,
+      "dimensoes_grid": [
+        40,
+        40
+      ],
+      "celulas_observadas": 379,
+      "area_observada_m2": 94.75,
+      "celulas_ocupadas": 130,
+      "tempo_mapeamento_s": 2.9762253709996003
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "source_sha256": {
+    "Agente1.py": "4a23e80dfe7a1b08ca23410e7883f18094f27eb04bf034e1ca69c7507954b144",
+    "executar.py": "67905969707184d4d47c171451fec001e8193502e8a8d96b5de185f488fed59b",
+    "executar_8_robos.py": "d59c510c807021bc13931a6b70c59ded6beb685195be7285ef187d300d3618d1"
+  },
+  "excluded_vertex_radius_m": 5.0,
+  "configuration": [
+    {
+      "start": [
+        -12.0,
+        12.0,
+        3.141592653589793
+      ],
+      "goals": [
+        [
+          -3.0,
+          12.0
+        ],
+        [
+          12.0,
+          -12.0
+        ],
+        [
+          -12.0,
+          -12.0
+        ]
+      ]
+    }
+  ],
+  "completed_goals": [
+    3
+  ],
+  "completed": true,
+  "error": null,
+  "cleanup_errors": [],
+  "wall_seconds": 1050.913697898999,
+  "wall_limit_seconds": 3000.0,
+  "simulation_stopped": true
+}

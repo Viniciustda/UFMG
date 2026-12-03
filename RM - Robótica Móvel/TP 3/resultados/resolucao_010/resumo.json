@@ -1,0 +1,55 @@
+{
+  "status": "concluido",
+  "data": "2026-10-29T15:21:08.415816-03:00",
+  "duracao_solicitada_s": 300.0,
+  "duracao_s": 300.00000000003394,
+  "tempo_mapeamento_s": 4.868432572003712,
+  "estados_navegacao": {
+    "seguir_parede": 1114,
+    "desviar": 70,
+    "avancar": 291,
+    "mudar_direcao": 26
+  },
+  "experimento": "resolucao_010",
+  "cenario": "estatico",
+  "celula": 0.1,
+  "pose_inicial": [
+    -4.000042065516789,
+    -3.999995184456793,
+    -2.7678411727113752e-05
+  ],
+  "pose_final": [
+    -3.0230473112682477,
+    -2.4322108636924877,
+    3.114081939986251
+  ],
+  "distancia_percorrida_m": 29.43477936644881,
+  "area_observada_m2": 87.27000000000001,
+  "celulas_observadas": 8727,
+  "celulas_livres": 8173,
+  "celulas_ocupadas": 554,
+  "fracao_observada": 0.218175,
+  "dimensoes_grid": [
+    200,
+    200
+  ],
+  "limites_mapa": [
+    -10.0,
+    10.0,
+    -10.0,
+    10.0
+  ],
+  "atualizacoes": 1501,
+  "parametros": {
+    "raio_roda_m": 0.035,
+    "distancia_rodas_m": 0.23,
+    "ruido_distancia_m": 0.01,
+    "ruido_angulo_graus": 0.25,
+    "semente": 42,
+    "intervalo_s": 0.2,
+    "passo_laser": 3,
+    "p_livre": 0.3,
+    "p_ocupada": 0.7,
+    "saturacao_log_odds": 4.0
+  }
+}

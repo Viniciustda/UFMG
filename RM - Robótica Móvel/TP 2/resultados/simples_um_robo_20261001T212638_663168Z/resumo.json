@@ -1,0 +1,45 @@
+{
+  "source_sha256": {
+    "Agente1.py": "7fb1ef5ce4160bfed01a4f9f6a67339df7314a3737eafe899f8ec74a5ddcb17f",
+    "executar.py": "67905969707184d4d47c171451fec001e8193502e8a8d96b5de185f488fed59b",
+    "executar_8_robos.py": "d59c510c807021bc13931a6b70c59ded6beb685195be7285ef187d300d3618d1"
+  },
+  "excluded_vertex_radius_m": 5.0,
+  "configuration": [
+    {
+      "start": [
+        -12.0,
+        12.0,
+        3.141592653589793
+      ],
+      "goals": [
+        [
+          -3.0,
+          12.0
+        ],
+        [
+          12.0,
+          -12.0
+        ],
+        [
+          -12.0,
+          -12.0
+        ]
+      ]
+    }
+  ],
+  "completed_goals": [
+    0
+  ],
+  "completed": false,
+  "error": "KeyboardInterrupt",
+  "cleanup_errors": [
+    "Operation cannot be accomplished in current state",
+    "Operation cannot be accomplished in current state",
+    "Operation cannot be accomplished in current state",
+    "Operation cannot be accomplished in current state"
+  ],
+  "wall_seconds": 624.9938444139989,
+  "wall_limit_seconds": 3000.0,
+  "simulation_stopped": false
+}

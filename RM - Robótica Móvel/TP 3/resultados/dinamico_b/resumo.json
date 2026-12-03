@@ -1,0 +1,56 @@
+{
+  "status": "concluido",
+  "data": "2026-10-29T22:00:08.448307-03:00",
+  "duracao_solicitada_s": 360.0,
+  "arquivo_cena": "/home/trindade/Área de Trabalho/UFMG/Robotica Movel/TP 3/cenas/cena-tp3-dinamico.ttt",
+  "duracao_s": 360.0000000000476,
+  "tempo_mapeamento_s": 4.747261717019228,
+  "estados_navegacao": {
+    "seguir_parede": 1695,
+    "desviar": 83,
+    "mudar_direcao": 6,
+    "avancar": 17
+  },
+  "experimento": "dinamico_b",
+  "cenario": "dinamico",
+  "celula": 0.1,
+  "pose_inicial": [
+    4.000058215721757,
+    3.9999995876848495,
+    -3.141549007368158
+  ],
+  "pose_final": [
+    -4.331442522311346,
+    -2.1013175057129034,
+    -0.6546718496910755
+  ],
+  "distancia_percorrida_m": 32.93188912145354,
+  "area_observada_m2": 95.65000000000002,
+  "celulas_observadas": 9565,
+  "celulas_livres": 8880,
+  "celulas_ocupadas": 685,
+  "fracao_observada": 0.239125,
+  "dimensoes_grid": [
+    200,
+    200
+  ],
+  "limites_mapa": [
+    -10.0,
+    10.0,
+    -10.0,
+    10.0
+  ],
+  "atualizacoes": 1801,
+  "parametros": {
+    "raio_roda_m": 0.035,
+    "distancia_rodas_m": 0.23,
+    "ruido_distancia_m": 0.01,
+    "ruido_angulo_graus": 0.25,
+    "semente": 42,
+    "intervalo_s": 0.2,
+    "passo_laser": 3,
+    "p_livre": 0.3,
+    "p_ocupada": 0.7,
+    "saturacao_log_odds": 4.0
+  }
+}

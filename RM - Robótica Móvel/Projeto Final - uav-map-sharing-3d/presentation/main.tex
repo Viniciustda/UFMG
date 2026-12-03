@@ -1,0 +1,702 @@
+% Author: Vinicius Trindade
+% Date: Nov 19, 2026
+% Purpose: Present the navigation experiment in Brazilian Portuguese.
+% Seminar layout and field measurements: Gustavo Ferreira Dias, Nov 24, 2026.
+\documentclass[aspectratio=169]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,tikz,graphicx}
+% Use scalable Latin Modern faces for the custom slide sizes.
+\DeclareFontFamily{T1}{seminarsans}{}
+\DeclareFontShape{T1}{seminarsans}{m}{n}{<-> ec-lmss10}{}
+\DeclareFontShape{T1}{seminarsans}{bx}{n}{<-> ec-lmssbx10}{}
+\DeclareFontShape{T1}{seminarsans}{b}{n}{<->ssub*seminarsans/bx/n}{}
+\DeclareFontFamily{OT1}{seminarsans}{}
+\DeclareFontShape{OT1}{seminarsans}{m}{n}{<-> rm-lmss10}{}
+\DeclareFontShape{T1}{seminarsans}{m}{it}{<-> ec-lmsso10}{}
+\renewcommand{\sfdefault}{seminarsans}
+% Reuse scalable math faces at the same presentation sizes.
+\input{omllmm.fd}
+\input{omslmsy.fd}
+\DeclareFontShape{OML}{lmm}{m}{it}{<-> lmmi10}{}
+\DeclareFontShape{OMS}{lmsy}{m}{n}{<-> lmsy10}{}
+% Native glyphs keep the vector symbols available in an offline XeTeX build.
+\makeatletter
+\DeclareRobustCommand{\SemSymbol}[2]{\ifdefined\XeTeXrevision{\font\seminarglyph="Lato" at \f@size pt\relax\seminarglyph\char"#1\relax}\else#2\fi}
+\makeatother
+\graphicspath{{presentation/}{./}}
+\setbeamertemplate{navigation symbols}{}
+\hypersetup{hidelinks,pdftitle={Navegação cooperativa com mapas 3D},pdfauthor={Vinicius Trindade Dias Abel e Gustavo Ferreira Dias}}
+% Positions are measured on a 1280 by 720 canvas. One unit is 0.125 mm.
+\newcommand{\BeginSlide}{\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=0.125mm,y=-0.125mm]}
+\newcommand{\EndSlide}{\end{scope}\end{tikzpicture}}
+\newcommand{\BoxAt}[5]{\fill[fill=#5] (#1,#2) rectangle ++(#3,#4);}
+\newcommand{\OvalAt}[5]{\fill[fill=#5] (#1,#2) ellipse [x radius=#3mm,y radius=#4mm];}
+\newcommand{\TextAt}[9]{\node[anchor=#3,align=#4,inner sep=0pt,text=#7,font=\sffamily\fontsize{#5}{#6}\selectfont#9] at (#1,#2) {#8};}
+\newcommand{\MovieAt}[6]{\node[inner sep=0pt] at (#1,#2) {\href{run:#6}{\includegraphics[width=#3mm,height=#4mm,keepaspectratio]{#5}}};}
+\newcommand{\ImageAt}[5]{\node[inner sep=0pt] at (#1,#2) {\includegraphics[width=#3mm,height=#4mm,keepaspectratio]{#5}};}
+
+\definecolor{colaaaaaa}{HTML}{000000}
+\definecolor{colbbbbbb}{HTML}{111111}
+\definecolor{coldedede}{HTML}{343434}
+\definecolor{colfgfgfg}{HTML}{565656}
+\definecolor{colhhhhhh}{HTML}{777777}
+\definecolor{colkhkhkh}{HTML}{A7A7A7}
+\definecolor{colkjkjkj}{HTML}{A9A9A9}
+\definecolor{colllllll}{HTML}{BBBBBB}
+\definecolor{collmnmmp}{HTML}{BCDCCF}
+\definecolor{colmamama}{HTML}{C0C0C0}
+\definecolor{colmcmcmc}{HTML}{C2C2C2}
+\definecolor{colmhocng}{HTML}{C7E2D6}
+\definecolor{colnbnbnb}{HTML}{D1D1D1}
+\definecolor{colohohoh}{HTML}{E7E7E7}
+\definecolor{colojojoj}{HTML}{E9E9E9}
+\definecolor{colomomom}{HTML}{ECECEC}
+\definecolor{colpppppp}{HTML}{FFFFFF}
+\begin{document}
+
+% Slide 1
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{}{\bfseries}
+\TextAt{60}{219.5}{west}{left}{19.836}{23.2}{colaaaaaa}{Navegação cooperativa\\com mapas 3D}{\bfseries}
+\TextAt{62}{381}{west}{left}{12.312}{14.4}{colaaaaaa}{Quando confiar no mapa\\que outro drone envia?}{}
+\ImageAt{963}{299}{66}{44.25}{figures/field_station.jpg}
+\TextAt{62}{603}{west}{left}{8.55}{10}{colaaaaaa}{Vinicius Trindade Dias Abel e Gustavo Ferreira Dias}{}
+\TextAt{62}{650.5}{west}{left}{7.524}{8.8}{colaaaaaa}{Robótica Móvel \SemSymbol{B7}{\ensuremath{\cdot}} UFMG}{}
+\EndSlide\end{frame}
+
+% Slide 2
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Um robô vê o que o outro não vê}{\bfseries}
+\ImageAt{341}{344}{69.25}{48.5}{figures/cerberus_alpha.png}
+\TextAt{678}{197}{west}{left}{11.628}{13.6}{colaaaaaa}{O projeto CERBERUS}{\bfseries}
+\TextAt{678}{288}{west}{left}{9.918}{11.6}{colaaaaaa}{Equipe de robôs aéreos e terrestres\\que explorou e mapeou túneis sem GPS\\no desafio subterrâneo da DARPA.}{}
+\TextAt{678}{410}{west}{left}{11.628}{13.6}{colaaaaaa}{No nosso experimento}{\bfseries}
+\TextAt{678}{501}{west}{left}{9.918}{11.6}{colaaaaaa}{Três drones têm metas distintas.\\Cada um decide como usar o mapa\\recebido dos colegas.}{}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{Foto do drone Alpha. Tranzatto et al. (2022), fig. 1, recorte \SemSymbol{B7}{\ensuremath{\cdot}} CC BY 4.0.}{}
+\EndSlide\end{frame}
+
+% Slide 3
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Qual drone está voando?}{\bfseries}
+\ImageAt{377}{356}{79.25}{54}{figures/quadcopter_lidar.png}
+\TextAt{735}{192}{west}{left}{11.628}{13.6}{colaaaaaa}{Quadcopter do CoppeliaSim}{\bfseries}
+\TextAt{735}{283}{west}{left}{9.918}{11.6}{colaaaaaa}{Três cópias do mesmo modelo.\\Largura medida: 41 cm.}{}
+\TextAt{735}{400}{west}{left}{11.628}{13.6}{colaaaaaa}{LiDAR VPL-16}{\bfseries}
+\TextAt{735}{491}{west}{left}{9.918}{11.6}{colaaaaaa}{16 canais \SemSymbol{B7}{\ensuremath{\cdot}} 5 voltas por segundo\\Alcance configurado: 4,10 m.}{}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{Cada drone leva seu próprio sensor e recebe uma meta em coordenadas do mundo.}{}
+\EndSlide\end{frame}
+
+% Slide 4
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{16.416}{19.2}{colaaaaaa}{Localização: de onde vem a pose?}{\bfseries}
+\TextAt{62}{229}{west}{left}{11.628}{13.6}{colaaaaaa}{Neste experimento}{\bfseries}
+\TextAt{62}{320}{west}{left}{9.918}{11.6}{colaaaaaa}{O CoppeliaSim fornece posição\\e orientação exatas a cada leitura.}{}
+\TextAt{595}{296}{west}{left}{18.81}{22}{colaaaaaa}{\SemSymbol{2192}{\ensuremath{\rightarrow}}}{\bfseries}
+\TextAt{702}{229}{west}{left}{11.628}{13.6}{colaaaaaa}{Para mapear}{\bfseries}
+\TextAt{702}{320}{west}{left}{9.918}{11.6}{colaaaaaa}{Essa pose transforma cada retorno\\do LiDAR em um ponto no mundo.}{}
+\TextAt{62}{527}{west}{left}{10.26}{12}{colaaaaaa}{Usamos a pose de referência do simulador, sem estimador de localização.}{\bfseries}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{Em campo, seria preciso estimar a pose, por exemplo, com odometria LiDAR-inercial.}{}
+\EndSlide\end{frame}
+
+% Slide 5
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{O mapa é uma grade de ocupação 3D}{\bfseries}
+\TextAt{65}{197}{west}{left}{11.628}{13.6}{colaaaaaa}{Qual é a aresta do cubo?}{\bfseries}
+\TextAt{65}{288}{west}{left}{9.918}{11.6}{colaaaaaa}{10,25 cm na comparação das estratégias.\\30,76 cm na estação de campo dos vídeos.}{}
+\TextAt{65}{423}{west}{left}{11.628}{13.6}{colaaaaaa}{Onde ele existe?}{\bfseries}
+\TextAt{65}{514}{west}{left}{9.918}{11.6}{colaaaaaa}{No programa Python. Cada drone tem\\sua própria grade, no referencial do mundo.}{}
+\BoxAt{840}{142}{326}{262}{colllllll}
+\BoxAt{842}{144}{322}{258}{colpppppp}
+\BoxAt{821}{161}{326}{262}{colllllll}
+\BoxAt{823}{163}{322}{258}{colpppppp}
+\BoxAt{805}{183}{62}{62}{colohohoh}
+\BoxAt{870}{183}{62}{62}{colohohoh}
+\BoxAt{935}{183}{62}{62}{colohohoh}
+\BoxAt{1000}{183}{62}{62}{colohohoh}
+\BoxAt{1065}{183}{62}{62}{colohohoh}
+\BoxAt{805}{248}{62}{62}{colohohoh}
+\BoxAt{870}{248}{62}{62}{colohohoh}
+\BoxAt{935}{248}{62}{62}{colohohoh}
+\BoxAt{1000}{248}{62}{62}{colohohoh}
+\BoxAt{1065}{248}{62}{62}{colohohoh}
+\BoxAt{805}{313}{62}{62}{collmnmmp}
+\BoxAt{870}{313}{62}{62}{collmnmmp}
+\BoxAt{935}{313}{62}{62}{collmnmmp}
+\BoxAt{1000}{313}{62}{62}{colhhhhhh}
+\BoxAt{1065}{313}{62}{62}{colohohoh}
+\BoxAt{805}{378}{62}{62}{collmnmmp}
+\BoxAt{870}{378}{62}{62}{collmnmmp}
+\BoxAt{935}{378}{62}{62}{collmnmmp}
+\BoxAt{1000}{378}{62}{62}{colohohoh}
+\BoxAt{1065}{378}{62}{62}{colohohoh}
+\TextAt{755}{483}{west}{left}{8.55}{10}{colaaaaaa}{Camadas em diferentes alturas}{}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{O Python guarda dois conjuntos de índices: livres e ocupados. Os demais são desconhecidos.}{}
+\EndSlide\end{frame}
+
+% Slide 6
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Ray casting: do feixe à grade de ocupação}{\bfseries}
+\TextAt{60}{191.5}{west}{left}{11.97}{14}{colaaaaaa}{Para cada raio, o algoritmo visita em ordem os voxels atravessados.}{\bfseries}
+\BoxAt{110}{307}{77}{78}{colmhocng}
+\BoxAt{191}{307}{77}{78}{colmhocng}
+\BoxAt{272}{307}{77}{78}{colmhocng}
+\BoxAt{353}{307}{77}{78}{colmhocng}
+\BoxAt{434}{307}{77}{78}{colmhocng}
+\BoxAt{515}{307}{77}{78}{colmhocng}
+\BoxAt{596}{307}{77}{78}{colmhocng}
+\BoxAt{677}{307}{77}{78}{colkhkhkh}
+\BoxAt{758}{307}{77}{78}{colomomom}
+\BoxAt{839}{307}{77}{78}{colomomom}
+\BoxAt{920}{307}{77}{78}{colomomom}
+\BoxAt{1001}{307}{77}{78}{colomomom}
+\BoxAt{1082}{307}{77}{78}{colomomom}
+\BoxAt{121}{344}{594}{4}{coldedede}
+\OvalAt{126.5}{344.5}{1.4375}{1.4375}{colbbbbbb}
+\OvalAt{709}{344}{1.625}{1.625}{colbbbbbb}
+\TextAt{96}{424}{west}{left}{8.55}{10}{colaaaaaa}{Sensor}{\bfseries}
+\TextAt{371}{424}{west}{left}{8.892}{10.4}{colaaaaaa}{Livre}{}
+\TextAt{661}{424}{west}{left}{8.892}{10.4}{colaaaaaa}{Ocupado}{}
+\TextAt{951}{424}{west}{left}{8.892}{10.4}{colaaaaaa}{Desconhecido}{}
+\TextAt{61}{556}{west}{left}{11.286}{13.2}{colaaaaaa}{Sem retorno: marca livre até o alcance máximo.}{}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{Aula 18, slide 25: modelo inverso do laser. No projeto, a atualização é determinística em 3D.}{}
+\EndSlide\end{frame}
+
+% Slide 7
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Como os mapas são sincronizados e fundidos?}{\bfseries}
+\TextAt{60}{228}{west}{left}{11.628}{13.6}{colaaaaaa}{1. Publicar}{\bfseries}
+\TextAt{60}{319}{west}{left}{9.918}{11.6}{colaaaaaa}{A cada 0,20 s, envia\\a grade com origem,\\pose e versão.}{}
+\TextAt{397}{301}{west}{left}{15.39}{18}{colaaaaaa}{\SemSymbol{2192}{\ensuremath{\rightarrow}}}{}
+\TextAt{463}{228}{west}{left}{11.628}{13.6}{colaaaaaa}{2. Alinhar}{\bfseries}
+\TextAt{463}{319}{west}{left}{9.918}{11.6}{colaaaaaa}{O receptor transforma\\os voxels recebidos\\para sua grade.}{}
+\TextAt{800}{301}{west}{left}{15.39}{18}{colaaaaaa}{\SemSymbol{2192}{\ensuremath{\rightarrow}}}{}
+\TextAt{866}{228}{west}{left}{11.628}{13.6}{colaaaaaa}{3. Combinar}{\bfseries}
+\TextAt{866}{319}{west}{left}{9.918}{11.6}{colaaaaaa}{Une as observações.\\Em conflito, mantém\\a evidência local.}{}
+\TextAt{60}{543}{west}{left}{10.602}{12.4}{colaaaaaa}{Cada drone guarda só a versão mais recente de cada colega.}{\bfseries}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{No vídeo, o alinhamento é exato. Nos ensaios com erro, a cópia recebida sofre translação e rotação.}{}
+\EndSlide\end{frame}
+
+% Slide 8
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{A*: como escolher o próximo voxel?}{\bfseries}
+\TextAt{60}{196}{west}{left}{11.628}{13.6}{colaaaaaa}{Seis vizinhos}{\bfseries}
+\TextAt{60}{287}{west}{left}{9.918}{11.6}{colaaaaaa}{Um passo cruza uma face: esquerda/direita,\\frente/trás ou acima/abaixo. Sem diagonais.}{}
+\TextAt{60}{416}{west}{left}{11.628}{13.6}{colaaaaaa}{Heurística Manhattan}{\bfseries}
+\TextAt{60}{507}{west}{left}{9.918}{11.6}{colaaaaaa}{Soma os passos que faltam em cada eixo.\\Exemplo: 2 em x, 1 em y e 1 em z = 4. }{}
+\ImageAt{988}{362}{51.25}{57}{figures/rotas_oclusao.png}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{A* soma o custo já percorrido à estimativa restante. Sem rota até a meta, busca uma fronteira alcançável.}{}
+\EndSlide\end{frame}
+
+% Slide 9
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Como o drone evita colisões?}{\bfseries}
+\TextAt{60}{231}{west}{left}{11.628}{13.6}{colaaaaaa}{Antes de cada passo}{\bfseries}
+\TextAt{60}{322}{west}{left}{9.918}{11.6}{colaaaaaa}{Verifica espaço livre e distância\\entre o corpo e obstáculos.}{}
+\TextAt{675}{231}{west}{left}{11.628}{13.6}{colaaaaaa}{Entre dois drones}{\bfseries}
+\TextAt{675}{322}{west}{left}{9.918}{11.6}{colaaaaaa}{Reserva o volume que cada corpo\\ocupará durante o próximo passo.}{}
+\TextAt{61}{533.5}{west}{left}{12.996}{15.2}{colaaaaaa}{Passo bloqueado \SemSymbol{2192}{\ensuremath{\rightarrow}} parar, esperar ou replanejar}{\bfseries}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{Voo cinemático de atitude fixa. O CoppeliaSim verifica contatos após o movimento.}{}
+\EndSlide\end{frame}
+
+% Slide 10
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{O que muda entre as quatro estratégias?}{\bfseries}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{O corpo do drone e o planejador são os mesmos em todos os ensaios.}{}
+\TextAt{60}{192}{west}{left}{10.944}{12.8}{colaaaaaa}{Local}{\bfseries}
+\TextAt{60}{274}{west}{left}{9.234}{10.8}{colaaaaaa}{Planeja só pelo que o próprio\\drone já observou.}{}
+\TextAt{670}{192}{west}{left}{10.944}{12.8}{colaaaaaa}{Direta}{\bfseries}
+\TextAt{670}{274}{west}{left}{9.234}{10.8}{colaaaaaa}{Usa também os mapas dos colegas,\\sem margem extra por incerteza.}{}
+\TextAt{60}{407}{west}{left}{10.944}{12.8}{colaaaaaa}{Fixa}{\bfseries}
+\TextAt{60}{489}{west}{left}{9.234}{10.8}{colaaaaaa}{Reserva uma célula a mais ao redor\\de cada obstáculo recebido.}{}
+\TextAt{670}{407}{west}{left}{10.944}{12.8}{colaaaaaa}{Adaptativa}{\bfseries}
+\TextAt{670}{489}{west}{left}{9.234}{10.8}{colaaaaaa}{Aumenta a margem conforme o erro\\de alinhamento e a distância à origem.}{}
+\EndSlide\end{frame}
+
+% Slide 11
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Folga: quanto espaço deixar junto à parede?}{\bfseries}
+\TextAt{60}{192}{west}{left}{9.918}{11.6}{colaaaaaa}{Uma parede recebida pode estar deslocada. O planejador reserva espaço extra.}{\bfseries}
+\TextAt{65}{323}{west}{left}{9.918}{11.6}{colaaaaaa}{Parede perto do emissor}{\bfseries}
+\TextAt{65}{414}{west}{left}{9.918}{11.6}{colaaaaaa}{Com erro de translação de até 5,13 cm,\\a margem extra na origem é 5,13 cm.}{}
+\TextAt{664}{323}{west}{left}{9.918}{11.6}{colaaaaaa}{Parede a 4,10 m do emissor}{\bfseries}
+\TextAt{664}{414}{west}{left}{9.918}{11.6}{colaaaaaa}{Com o mesmo erro e até 0,72\SemSymbol{B0}{\ensuremath{^\circ}} de giro,\\a margem extra chega a 10,25 cm.}{}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{Essa margem se soma ao espaço do corpo do drone. Se o corredor ficar estreito demais, o planejador o rejeita.}{}
+\EndSlide\end{frame}
+
+% Slide 12
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{O que cada drone mapeia, visto de cima}{\bfseries}
+\MovieAt{640}{394}{130.75}{73.5}{media/overhead_mapping.png}{overhead_mapping.mp4}
+\TextAt{638.5}{699.5}{center}{center}{6.156}{7.2}{colaaaaaa}{Aos 4,75 s, a rota do drone 1 usou cinco células conhecidas só pelos colegas.}{}
+\EndSlide\end{frame}
+
+% Slide 13
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{O voo e o mapa 3D, no mesmo instante}{\bfseries}
+\MovieAt{640}{394}{130.75}{73.5}{media/simulator_mapping.png}{simulator_mapping.mp4}
+\TextAt{638.5}{699.5}{center}{center}{6.156}{7.2}{colaaaaaa}{Câmera do simulador e mapa do drone 1. As linhas representam feixes medidos.}{}
+\EndSlide\end{frame}
+
+% Slide 14
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Estação de campo: um voo com três drones}{\bfseries}
+\BoxAt{60}{182}{190}{70}{colmamama}
+\BoxAt{60.6}{182.6}{188.8}{68.8}{colpppppp}
+\TextAt{72}{217}{west}{left}{7.524}{8.8}{colaaaaaa}{Drone}{\bfseries}
+\BoxAt{250}{182}{325}{70}{colmamama}
+\BoxAt{250.6}{182.6}{323.8}{68.8}{colpppppp}
+\TextAt{412.5}{217}{center}{center}{7.524}{8.8}{colaaaaaa}{Chegada}{\bfseries}
+\BoxAt{575}{182}{340}{70}{colmamama}
+\BoxAt{575.6}{182.6}{338.8}{68.8}{colpppppp}
+\TextAt{745}{217}{center}{center}{7.524}{8.8}{colaaaaaa}{Percurso}{\bfseries}
+\BoxAt{915}{182}{305}{70}{colmamama}
+\BoxAt{915.6}{182.6}{303.8}{68.8}{colpppppp}
+\TextAt{1067.5}{217}{center}{center}{7.524}{8.8}{colaaaaaa}{Paradas}{\bfseries}
+\BoxAt{60}{252}{190}{70}{colmamama}
+\BoxAt{60.6}{252.6}{188.8}{68.8}{colpppppp}
+\TextAt{72}{287}{west}{left}{8.55}{10}{colaaaaaa}{D1}{}
+\BoxAt{250}{252}{325}{70}{colmamama}
+\BoxAt{250.6}{252.6}{323.8}{68.8}{colpppppp}
+\TextAt{412.5}{287}{center}{center}{8.55}{10}{colaaaaaa}{61,25 s}{}
+\BoxAt{575}{252}{340}{70}{colmamama}
+\BoxAt{575.6}{252.6}{338.8}{68.8}{colpppppp}
+\TextAt{745}{287}{center}{center}{8.55}{10}{colaaaaaa}{10,89 m}{}
+\BoxAt{915}{252}{305}{70}{colmamama}
+\BoxAt{915.6}{252.6}{303.8}{68.8}{colpppppp}
+\TextAt{1067.5}{287}{center}{center}{8.55}{10}{colaaaaaa}{2}{}
+\BoxAt{60}{322}{190}{70}{colmamama}
+\BoxAt{60.6}{322.6}{188.8}{68.8}{colpppppp}
+\TextAt{72}{357}{west}{left}{8.55}{10}{colaaaaaa}{D2}{}
+\BoxAt{250}{322}{325}{70}{colmamama}
+\BoxAt{250.6}{322.6}{323.8}{68.8}{colpppppp}
+\TextAt{412.5}{357}{center}{center}{8.55}{10}{colaaaaaa}{34,30 s}{}
+\BoxAt{575}{322}{340}{70}{colmamama}
+\BoxAt{575.6}{322.6}{338.8}{68.8}{colpppppp}
+\TextAt{745}{357}{center}{center}{8.55}{10}{colaaaaaa}{8,38 m}{}
+\BoxAt{915}{322}{305}{70}{colmamama}
+\BoxAt{915.6}{322.6}{303.8}{68.8}{colpppppp}
+\TextAt{1067.5}{357}{center}{center}{8.55}{10}{colaaaaaa}{0}{}
+\BoxAt{60}{392}{190}{70}{colmamama}
+\BoxAt{60.6}{392.6}{188.8}{68.8}{colpppppp}
+\TextAt{72}{427}{west}{left}{8.55}{10}{colaaaaaa}{D3}{}
+\BoxAt{250}{392}{325}{70}{colmamama}
+\BoxAt{250.6}{392.6}{323.8}{68.8}{colpppppp}
+\TextAt{412.5}{427}{center}{center}{8.55}{10}{colaaaaaa}{39,30 s}{}
+\BoxAt{575}{392}{340}{70}{colmamama}
+\BoxAt{575.6}{392.6}{338.8}{68.8}{colpppppp}
+\TextAt{745}{427}{center}{center}{8.55}{10}{colaaaaaa}{9,00 m}{}
+\BoxAt{915}{392}{305}{70}{colmamama}
+\BoxAt{915.6}{392.6}{303.8}{68.8}{colpppppp}
+\TextAt{1067.5}{427}{center}{center}{8.55}{10}{colaaaaaa}{1}{}
+\BoxAt{60}{462}{190}{70}{colmamama}
+\BoxAt{60.6}{462.6}{188.8}{68.8}{colpppppp}
+\TextAt{72}{497}{west}{left}{8.55}{10}{colaaaaaa}{Média}{}
+\BoxAt{250}{462}{325}{70}{colmamama}
+\BoxAt{250.6}{462.6}{323.8}{68.8}{colpppppp}
+\TextAt{412.5}{497}{center}{center}{8.55}{10}{colaaaaaa}{44,95 s}{}
+\BoxAt{575}{462}{340}{70}{colmamama}
+\BoxAt{575.6}{462.6}{338.8}{68.8}{colpppppp}
+\TextAt{745}{497}{center}{center}{8.55}{10}{colaaaaaa}{9,42 m}{}
+\BoxAt{915}{462}{305}{70}{colmamama}
+\BoxAt{915.6}{462.6}{303.8}{68.8}{colpppppp}
+\TextAt{1067.5}{497}{center}{center}{8.55}{10}{colaaaaaa}{1}{}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{3/3 metas e zero contatos. A média descreve os três drones deste voo.}{}
+\EndSlide\end{frame}
+
+% Slide 15
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Qual foi o erro do mapa?}{\bfseries}
+\TextAt{61}{239.5}{west}{left}{30.096}{35.2}{colaaaaaa}{10,72 cm}{\bfseries}
+\TextAt{65}{364}{west}{left}{10.944}{12.8}{colaaaaaa}{Erro RMS dos 2.255 centros ocupados\\até a superfície mais próxima da cena.}{}
+\TextAt{794}{216}{west}{left}{11.628}{13.6}{colaaaaaa}{Somente objetos}{\bfseries}
+\TextAt{794}{307}{west}{left}{9.918}{11.6}{colaaaaaa}{9,67 cm RMS\\sem o grupo do piso.}{}
+\TextAt{66}{533}{west}{left}{10.944}{12.8}{colaaaaaa}{Aresta do voxel neste voo: 30,76 cm.}{}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{Distância medida nas superfícies observadas. A simulação fornece a pose exata.}{}
+\EndSlide\end{frame}
+
+% Slide 16
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Comparação direta: 4 ensaios, 12 missões}{\bfseries}
+\BoxAt{60}{153}{245}{72}{colmamama}
+\BoxAt{60.6}{153.6}{243.8}{70.8}{colpppppp}
+\TextAt{72}{189}{west}{left}{7.524}{8.8}{colaaaaaa}{Estratégia}{\bfseries}
+\BoxAt{305}{153}{195}{72}{colmamama}
+\BoxAt{305.6}{153.6}{193.8}{70.8}{colpppppp}
+\TextAt{402.5}{189}{center}{center}{7.524}{8.8}{colaaaaaa}{Chegadas}{\bfseries}
+\BoxAt{500}{153}{240}{72}{colmamama}
+\BoxAt{500.6}{153.6}{238.8}{70.8}{colpppppp}
+\TextAt{620}{189}{center}{center}{7.524}{8.8}{colaaaaaa}{Com contato}{\bfseries}
+\BoxAt{740}{153}{233}{72}{colmamama}
+\BoxAt{740.6}{153.6}{231.8}{70.8}{colpppppp}
+\TextAt{856.5}{189}{center}{center}{7.524}{8.8}{colaaaaaa}{Tempo médio}{\bfseries}
+\BoxAt{973}{153}{247}{72}{colmamama}
+\BoxAt{973.6}{153.6}{245.8}{70.8}{colpppppp}
+\TextAt{1096.5}{189}{center}{center}{7.524}{8.8}{colaaaaaa}{Percurso médio}{\bfseries}
+\BoxAt{60}{225}{245}{72}{colmamama}
+\BoxAt{60.6}{225.6}{243.8}{70.8}{colpppppp}
+\TextAt{72}{261}{west}{left}{8.55}{10}{colaaaaaa}{Local}{}
+\BoxAt{305}{225}{195}{72}{colmamama}
+\BoxAt{305.6}{225.6}{193.8}{70.8}{colpppppp}
+\TextAt{402.5}{261}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{500}{225}{240}{72}{colmamama}
+\BoxAt{500.6}{225.6}{238.8}{70.8}{colpppppp}
+\TextAt{620}{261}{center}{center}{8.55}{10}{colaaaaaa}{0}{}
+\BoxAt{740}{225}{233}{72}{colmamama}
+\BoxAt{740.6}{225.6}{231.8}{70.8}{colpppppp}
+\TextAt{856.5}{261}{center}{center}{8.55}{10}{colaaaaaa}{23,05 s}{}
+\BoxAt{973}{225}{247}{72}{colmamama}
+\BoxAt{973.6}{225.6}{245.8}{70.8}{colpppppp}
+\TextAt{1096.5}{261}{center}{center}{8.55}{10}{colaaaaaa}{3,426 m}{}
+\BoxAt{60}{297}{245}{72}{colmamama}
+\BoxAt{60.6}{297.6}{243.8}{70.8}{colpppppp}
+\TextAt{72}{333}{west}{left}{8.55}{10}{colaaaaaa}{Direta}{}
+\BoxAt{305}{297}{195}{72}{colmamama}
+\BoxAt{305.6}{297.6}{193.8}{70.8}{colpppppp}
+\TextAt{402.5}{333}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{500}{297}{240}{72}{colmamama}
+\BoxAt{500.6}{297.6}{238.8}{70.8}{colpppppp}
+\TextAt{620}{333}{center}{center}{8.55}{10}{colaaaaaa}{0}{}
+\BoxAt{740}{297}{233}{72}{colmamama}
+\BoxAt{740.6}{297.6}{231.8}{70.8}{colpppppp}
+\TextAt{856.5}{333}{center}{center}{8.55}{10}{colaaaaaa}{23,05 s}{}
+\BoxAt{973}{297}{247}{72}{colmamama}
+\BoxAt{973.6}{297.6}{245.8}{70.8}{colpppppp}
+\TextAt{1096.5}{333}{center}{center}{8.55}{10}{colaaaaaa}{3,426 m}{}
+\BoxAt{60}{369}{245}{72}{colmamama}
+\BoxAt{60.6}{369.6}{243.8}{70.8}{colpppppp}
+\TextAt{72}{405}{west}{left}{8.55}{10}{colaaaaaa}{Fixa}{}
+\BoxAt{305}{369}{195}{72}{colmamama}
+\BoxAt{305.6}{369.6}{193.8}{70.8}{colpppppp}
+\TextAt{402.5}{405}{center}{center}{8.55}{10}{colaaaaaa}{2/3}{}
+\BoxAt{500}{369}{240}{72}{colmamama}
+\BoxAt{500.6}{369.6}{238.8}{70.8}{colpppppp}
+\TextAt{620}{405}{center}{center}{8.55}{10}{colaaaaaa}{0}{}
+\BoxAt{740}{369}{233}{72}{colmamama}
+\BoxAt{740.6}{369.6}{231.8}{70.8}{colpppppp}
+\TextAt{856.5}{405}{center}{center}{8.55}{10}{colaaaaaa}{23,45 s}{}
+\BoxAt{973}{369}{247}{72}{colmamama}
+\BoxAt{973.6}{369.6}{245.8}{70.8}{colpppppp}
+\TextAt{1096.5}{405}{center}{center}{8.55}{10}{colaaaaaa}{3,426 m}{}
+\BoxAt{60}{441}{245}{72}{colmamama}
+\BoxAt{60.6}{441.6}{243.8}{70.8}{colpppppp}
+\TextAt{72}{477}{west}{left}{8.55}{10}{colaaaaaa}{Adaptativa}{}
+\BoxAt{305}{441}{195}{72}{colmamama}
+\BoxAt{305.6}{441.6}{193.8}{70.8}{colpppppp}
+\TextAt{402.5}{477}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{500}{441}{240}{72}{colmamama}
+\BoxAt{500.6}{441.6}{238.8}{70.8}{colpppppp}
+\TextAt{620}{477}{center}{center}{8.55}{10}{colaaaaaa}{0}{}
+\BoxAt{740}{441}{233}{72}{colmamama}
+\BoxAt{740.6}{441.6}{231.8}{70.8}{colpppppp}
+\TextAt{856.5}{477}{center}{center}{8.55}{10}{colaaaaaa}{23,05 s}{}
+\BoxAt{973}{441}{247}{72}{colmamama}
+\BoxAt{973.6}{441.6}{245.8}{70.8}{colpppppp}
+\TextAt{1096.5}{477}{center}{center}{8.55}{10}{colaaaaaa}{3,426 m}{}
+\TextAt{61}{568}{west}{left}{9.918}{11.6}{colaaaaaa}{Na estratégia fixa, D3 ficou sem rota aos 5,25 s.}{\bfseries}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{Um ensaio por estratégia, com três drones. Tempo e percurso: médias apenas dos drones que chegaram.}{}
+\EndSlide\end{frame}
+
+% Slide 17
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Comparação completa: 24 ensaios, 72 missões}{\bfseries}
+\TextAt{60}{195}{west}{left}{10.602}{12.4}{colaaaaaa}{Direta}{\bfseries}
+\BoxAt{291}{184}{600}{20}{colojojoj}
+\BoxAt{291}{184}{600}{20}{colfgfgfg}
+\TextAt{931}{195}{west}{left}{9.918}{11.6}{colaaaaaa}{18/18 \SemSymbol{B7}{\ensuremath{\cdot}} 100\%}{\bfseries}
+\TextAt{60}{287}{west}{left}{10.602}{12.4}{colaaaaaa}{Local}{}
+\BoxAt{291}{276}{600}{20}{colojojoj}
+\BoxAt{291}{276}{566.6667}{20}{colkjkjkj}
+\TextAt{931}{287}{west}{left}{9.918}{11.6}{colaaaaaa}{17/18 \SemSymbol{B7}{\ensuremath{\cdot}} 94,4\%}{\bfseries}
+\TextAt{60}{379}{west}{left}{10.602}{12.4}{colaaaaaa}{Adaptativa}{}
+\BoxAt{291}{368}{600}{20}{colojojoj}
+\BoxAt{291}{368}{566.6667}{20}{colkjkjkj}
+\TextAt{931}{379}{west}{left}{9.918}{11.6}{colaaaaaa}{17/18 \SemSymbol{B7}{\ensuremath{\cdot}} 94,4\%}{\bfseries}
+\TextAt{60}{471}{west}{left}{10.602}{12.4}{colaaaaaa}{Fixa}{}
+\BoxAt{291}{460}{600}{20}{colojojoj}
+\BoxAt{291}{460}{533.3333}{20}{colkjkjkj}
+\TextAt{931}{471}{west}{left}{9.918}{11.6}{colaaaaaa}{16/18 \SemSymbol{B7}{\ensuremath{\cdot}} 88,9\%}{\bfseries}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{6.84}{8}{colaaaaaa}{6 condições \SemSymbol{D7}{\ensuremath{\times}} 4 estratégias \SemSymbol{D7}{\ensuremath{\times}} 3 drones. Um ensaio por combinação; percentuais de chegada, sem repetições independentes.}{}
+\EndSlide\end{frame}
+
+% Slide 17b: stops and planning cost
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Paradas e custo: o que as margens mudam}{\bfseries}
+\BoxAt{60}{153}{245}{72}{colmamama}
+\BoxAt{60.6}{153.6}{243.8}{70.8}{colpppppp}
+\TextAt{72}{189}{west}{left}{7.524}{8.8}{colaaaaaa}{Estratégia}{\bfseries}
+\BoxAt{305}{153}{195}{72}{colmamama}
+\BoxAt{305.6}{153.6}{193.8}{70.8}{colpppppp}
+\TextAt{402.5}{189}{center}{center}{7.524}{8.8}{colaaaaaa}{Chegadas}{\bfseries}
+\BoxAt{500}{153}{240}{72}{colmamama}
+\BoxAt{500.6}{153.6}{238.8}{70.8}{colpppppp}
+\TextAt{620}{189}{center}{center}{7.524}{8.8}{colaaaaaa}{Paradas}{\bfseries}
+\BoxAt{740}{153}{233}{72}{colmamama}
+\BoxAt{740.6}{153.6}{231.8}{70.8}{colpppppp}
+\TextAt{856.5}{189}{center}{center}{7.524}{8.8}{colaaaaaa}{Planejamentos}{\bfseries}
+\BoxAt{973}{153}{247}{72}{colmamama}
+\BoxAt{973.6}{153.6}{245.8}{70.8}{colpppppp}
+\TextAt{1096.5}{189}{center}{center}{7.524}{8.8}{colaaaaaa}{Tempo por drone}{\bfseries}
+\BoxAt{60}{225}{245}{72}{colmamama}
+\BoxAt{60.6}{225.6}{243.8}{70.8}{colpppppp}
+\TextAt{72}{261}{west}{left}{8.55}{10}{colaaaaaa}{Local}{}
+\BoxAt{305}{225}{195}{72}{colmamama}
+\BoxAt{305.6}{225.6}{193.8}{70.8}{colpppppp}
+\TextAt{402.5}{261}{center}{center}{8.55}{10}{colaaaaaa}{17/18}{}
+\BoxAt{500}{225}{240}{72}{colmamama}
+\BoxAt{500.6}{225.6}{238.8}{70.8}{colpppppp}
+\TextAt{620}{261}{center}{center}{8.55}{10}{colaaaaaa}{21}{}
+\BoxAt{740}{225}{233}{72}{colmamama}
+\BoxAt{740.6}{225.6}{231.8}{70.8}{colpppppp}
+\TextAt{856.5}{261}{center}{center}{8.55}{10}{colaaaaaa}{36}{}
+\BoxAt{973}{225}{247}{72}{colmamama}
+\BoxAt{973.6}{225.6}{245.8}{70.8}{colpppppp}
+\TextAt{1096.5}{261}{center}{center}{8.55}{10}{colaaaaaa}{9,12 s}{}
+\BoxAt{60}{297}{245}{72}{colmamama}
+\BoxAt{60.6}{297.6}{243.8}{70.8}{colpppppp}
+\TextAt{72}{333}{west}{left}{8.55}{10}{colaaaaaa}{Direta}{}
+\BoxAt{305}{297}{195}{72}{colmamama}
+\BoxAt{305.6}{297.6}{193.8}{70.8}{colpppppp}
+\TextAt{402.5}{333}{center}{center}{8.55}{10}{colaaaaaa}{18/18}{}
+\BoxAt{500}{297}{240}{72}{colmamama}
+\BoxAt{500.6}{297.6}{238.8}{70.8}{colpppppp}
+\TextAt{620}{333}{center}{center}{8.55}{10}{colaaaaaa}{13}{}
+\BoxAt{740}{297}{233}{72}{colmamama}
+\BoxAt{740.6}{297.6}{231.8}{70.8}{colpppppp}
+\TextAt{856.5}{333}{center}{center}{8.55}{10}{colaaaaaa}{31}{}
+\BoxAt{973}{297}{247}{72}{colmamama}
+\BoxAt{973.6}{297.6}{245.8}{70.8}{colpppppp}
+\TextAt{1096.5}{333}{center}{center}{8.55}{10}{colaaaaaa}{80,11 s}{}
+\BoxAt{60}{369}{245}{72}{colmamama}
+\BoxAt{60.6}{369.6}{243.8}{70.8}{colpppppp}
+\TextAt{72}{405}{west}{left}{8.55}{10}{colaaaaaa}{Fixa}{}
+\BoxAt{305}{369}{195}{72}{colmamama}
+\BoxAt{305.6}{369.6}{193.8}{70.8}{colpppppp}
+\TextAt{402.5}{405}{center}{center}{8.55}{10}{colaaaaaa}{16/18}{}
+\BoxAt{500}{369}{240}{72}{colmamama}
+\BoxAt{500.6}{369.6}{238.8}{70.8}{colpppppp}
+\TextAt{620}{405}{center}{center}{8.55}{10}{colaaaaaa}{8}{}
+\BoxAt{740}{369}{233}{72}{colmamama}
+\BoxAt{740.6}{369.6}{231.8}{70.8}{colpppppp}
+\TextAt{856.5}{405}{center}{center}{8.55}{10}{colaaaaaa}{26}{}
+\BoxAt{973}{369}{247}{72}{colmamama}
+\BoxAt{973.6}{369.6}{245.8}{70.8}{colpppppp}
+\TextAt{1096.5}{405}{center}{center}{8.55}{10}{colaaaaaa}{76,21 s}{}
+\BoxAt{60}{441}{245}{72}{colmamama}
+\BoxAt{60.6}{441.6}{243.8}{70.8}{colpppppp}
+\TextAt{72}{477}{west}{left}{8.55}{10}{colaaaaaa}{Adaptativa}{}
+\BoxAt{305}{441}{195}{72}{colmamama}
+\BoxAt{305.6}{441.6}{193.8}{70.8}{colpppppp}
+\TextAt{402.5}{477}{center}{center}{8.55}{10}{colaaaaaa}{17/18}{}
+\BoxAt{500}{441}{240}{72}{colmamama}
+\BoxAt{500.6}{441.6}{238.8}{70.8}{colpppppp}
+\TextAt{620}{477}{center}{center}{8.55}{10}{colaaaaaa}{8}{}
+\BoxAt{740}{441}{233}{72}{colmamama}
+\BoxAt{740.6}{441.6}{231.8}{70.8}{colpppppp}
+\TextAt{856.5}{477}{center}{center}{8.55}{10}{colaaaaaa}{26}{}
+\BoxAt{973}{441}{247}{72}{colmamama}
+\BoxAt{973.6}{441.6}{245.8}{70.8}{colpppppp}
+\TextAt{1096.5}{477}{center}{center}{8.55}{10}{colaaaaaa}{77,80 s}{}
+\TextAt{61}{568}{west}{left}{9.918}{11.6}{colaaaaaa}{As margens cortaram as paradas de 13 para 8 (\ensuremath{-}38\%) em relação à troca direta.}{\bfseries}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{24 ensaios, 18 missões por estratégia. Planejamento: tempo de relógio no computador, média por drone.}{}
+\EndSlide\end{frame}
+
+% Slide 18
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Quando usar cada estratégia?}{\bfseries}
+\BoxAt{60}{156}{240}{73}{colmamama}
+\BoxAt{60.6}{156.6}{238.8}{71.8}{colpppppp}
+\TextAt{72}{192.5}{west}{left}{7.524}{8.8}{colaaaaaa}{Estratégia}{\bfseries}
+\BoxAt{300}{156}{920}{73}{colmamama}
+\BoxAt{300.6}{156.6}{918.8}{71.8}{colpppppp}
+\TextAt{760}{192.5}{center}{center}{7.524}{8.8}{colaaaaaa}{Condição de uso}{\bfseries}
+\BoxAt{60}{229}{240}{73}{colmamama}
+\BoxAt{60.6}{229.6}{238.8}{71.8}{colpppppp}
+\TextAt{72}{265.5}{west}{left}{8.55}{10}{colaaaaaa}{Local}{}
+\BoxAt{300}{229}{920}{73}{colmamama}
+\BoxAt{300.6}{229.6}{918.8}{71.8}{colpppppp}
+\TextAt{760}{265.5}{center}{center}{8.55}{10}{colaaaaaa}{Sem dados dos colegas}{}
+\BoxAt{60}{302}{240}{73}{colmamama}
+\BoxAt{60.6}{302.6}{238.8}{71.8}{colpppppp}
+\TextAt{72}{338.5}{west}{left}{8.55}{10}{colaaaaaa}{Direta}{}
+\BoxAt{300}{302}{920}{73}{colmamama}
+\BoxAt{300.6}{302.6}{918.8}{71.8}{colpppppp}
+\TextAt{760}{338.5}{center}{center}{8.55}{10}{colaaaaaa}{Mapas bem alinhados e passagem estreita}{}
+\BoxAt{60}{375}{240}{73}{colmamama}
+\BoxAt{60.6}{375.6}{238.8}{71.8}{colpppppp}
+\TextAt{72}{411.5}{west}{left}{8.55}{10}{colaaaaaa}{Fixa}{}
+\BoxAt{300}{375}{920}{73}{colmamama}
+\BoxAt{300.6}{375.6}{918.8}{71.8}{colpppppp}
+\TextAt{760}{411.5}{center}{center}{8.55}{10}{colaaaaaa}{Uma folga constante é aceitável em todo o percurso}{}
+\BoxAt{60}{448}{240}{73}{colmamama}
+\BoxAt{60.6}{448.6}{238.8}{71.8}{colpppppp}
+\TextAt{72}{484.5}{west}{left}{8.55}{10}{colaaaaaa}{Adaptativa}{}
+\BoxAt{300}{448}{920}{73}{colmamama}
+\BoxAt{300.6}{448.6}{918.8}{71.8}{colpppppp}
+\TextAt{760}{484.5}{center}{center}{8.55}{10}{colaaaaaa}{Cotas de erro conhecidas e obstáculos a várias distâncias}{}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{Margens: menos paradas (13 \ensuremath{\rightarrow} 8), sem colisões. Próximos testes: pose por odometria, mais erros e atrasos.}{}
+\EndSlide\end{frame}
+
+% Slide 19
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Apoio \SemSymbol{B7}{\ensuremath{\cdot}} chegadas nas seis condições}{\bfseries}
+\BoxAt{60}{162}{438}{61}{colmamama}
+\BoxAt{60.6}{162.6}{436.8}{59.8}{colpppppp}
+\TextAt{72}{192.5}{west}{left}{7.524}{8.8}{colaaaaaa}{Condição}{\bfseries}
+\BoxAt{498}{162}{166}{61}{colmamama}
+\BoxAt{498.6}{162.6}{164.8}{59.8}{colpppppp}
+\TextAt{581}{192.5}{center}{center}{7.524}{8.8}{colaaaaaa}{Local}{\bfseries}
+\BoxAt{664}{162}{166}{61}{colmamama}
+\BoxAt{664.6}{162.6}{164.8}{59.8}{colpppppp}
+\TextAt{747}{192.5}{center}{center}{7.524}{8.8}{colaaaaaa}{Direta}{\bfseries}
+\BoxAt{830}{162}{166}{61}{colmamama}
+\BoxAt{830.6}{162.6}{164.8}{59.8}{colpppppp}
+\TextAt{913}{192.5}{center}{center}{7.524}{8.8}{colaaaaaa}{Fixa}{\bfseries}
+\BoxAt{996}{162}{224}{61}{colmamama}
+\BoxAt{996.6}{162.6}{222.8}{59.8}{colpppppp}
+\TextAt{1108}{192.5}{center}{center}{7.524}{8.8}{colaaaaaa}{Adaptativa}{\bfseries}
+\BoxAt{60}{223}{438}{61}{colmamama}
+\BoxAt{60.6}{223.6}{436.8}{59.8}{colpppppp}
+\TextAt{72}{253.5}{west}{left}{8.55}{10}{colaaaaaa}{Aberto, com erro}{}
+\BoxAt{498}{223}{166}{61}{colmamama}
+\BoxAt{498.6}{223.6}{164.8}{59.8}{colpppppp}
+\TextAt{581}{253.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{664}{223}{166}{61}{colmamama}
+\BoxAt{664.6}{223.6}{164.8}{59.8}{colpppppp}
+\TextAt{747}{253.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{830}{223}{166}{61}{colmamama}
+\BoxAt{830.6}{223.6}{164.8}{59.8}{colpppppp}
+\TextAt{913}{253.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{996}{223}{224}{61}{colmamama}
+\BoxAt{996.6}{223.6}{222.8}{59.8}{colpppppp}
+\TextAt{1108}{253.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{60}{284}{438}{61}{colmamama}
+\BoxAt{60.6}{284.6}{436.8}{59.8}{colpppppp}
+\TextAt{72}{314.5}{west}{left}{8.55}{10}{colaaaaaa}{Ocluso, com erro}{}
+\BoxAt{498}{284}{166}{61}{colmamama}
+\BoxAt{498.6}{284.6}{164.8}{59.8}{colpppppp}
+\TextAt{581}{314.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{664}{284}{166}{61}{colmamama}
+\BoxAt{664.6}{284.6}{164.8}{59.8}{colpppppp}
+\TextAt{747}{314.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{830}{284}{166}{61}{colmamama}
+\BoxAt{830.6}{284.6}{164.8}{59.8}{colpppppp}
+\TextAt{913}{314.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{996}{284}{224}{61}{colmamama}
+\BoxAt{996.6}{284.6}{222.8}{59.8}{colpppppp}
+\TextAt{1108}{314.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{60}{345}{438}{61}{colmamama}
+\BoxAt{60.6}{345.6}{436.8}{59.8}{colpppppp}
+\TextAt{72}{375.5}{west}{left}{8.55}{10}{colaaaaaa}{Várias alturas, com erro}{}
+\BoxAt{498}{345}{166}{61}{colmamama}
+\BoxAt{498.6}{345.6}{164.8}{59.8}{colpppppp}
+\TextAt{581}{375.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{664}{345}{166}{61}{colmamama}
+\BoxAt{664.6}{345.6}{164.8}{59.8}{colpppppp}
+\TextAt{747}{375.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{830}{345}{166}{61}{colmamama}
+\BoxAt{830.6}{345.6}{164.8}{59.8}{colpppppp}
+\TextAt{913}{375.5}{center}{center}{8.55}{10}{colaaaaaa}{2/3}{}
+\BoxAt{996}{345}{224}{61}{colmamama}
+\BoxAt{996.6}{345.6}{222.8}{59.8}{colpppppp}
+\TextAt{1108}{375.5}{center}{center}{8.55}{10}{colaaaaaa}{2/3}{}
+\BoxAt{60}{406}{438}{61}{colmamama}
+\BoxAt{60.6}{406.6}{436.8}{59.8}{colpppppp}
+\TextAt{72}{436.5}{west}{left}{8.55}{10}{colaaaaaa}{Ocluso, alinhamento exato}{}
+\BoxAt{498}{406}{166}{61}{colmamama}
+\BoxAt{498.6}{406.6}{164.8}{59.8}{colpppppp}
+\TextAt{581}{436.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{664}{406}{166}{61}{colmamama}
+\BoxAt{664.6}{406.6}{164.8}{59.8}{colpppppp}
+\TextAt{747}{436.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{830}{406}{166}{61}{colmamama}
+\BoxAt{830.6}{406.6}{164.8}{59.8}{colpppppp}
+\TextAt{913}{436.5}{center}{center}{8.55}{10}{colaaaaaa}{2/3}{}
+\BoxAt{996}{406}{224}{61}{colmamama}
+\BoxAt{996.6}{406.6}{222.8}{59.8}{colpppppp}
+\TextAt{1108}{436.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{60}{467}{438}{61}{colmamama}
+\BoxAt{60.6}{467.6}{436.8}{59.8}{colpppppp}
+\TextAt{72}{497.5}{west}{left}{8.55}{10}{colaaaaaa}{Obstáculo largo, com erro}{}
+\BoxAt{498}{467}{166}{61}{colmamama}
+\BoxAt{498.6}{467.6}{164.8}{59.8}{colpppppp}
+\TextAt{581}{497.5}{center}{center}{8.55}{10}{colaaaaaa}{2/3}{}
+\BoxAt{664}{467}{166}{61}{colmamama}
+\BoxAt{664.6}{467.6}{164.8}{59.8}{colpppppp}
+\TextAt{747}{497.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{830}{467}{166}{61}{colmamama}
+\BoxAt{830.6}{467.6}{164.8}{59.8}{colpppppp}
+\TextAt{913}{497.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{996}{467}{224}{61}{colmamama}
+\BoxAt{996.6}{467.6}{222.8}{59.8}{colpppppp}
+\TextAt{1108}{497.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{60}{528}{438}{61}{colmamama}
+\BoxAt{60.6}{528.6}{436.8}{59.8}{colpppppp}
+\TextAt{72}{558.5}{west}{left}{8.55}{10}{colaaaaaa}{Partida deslocada, com erro}{}
+\BoxAt{498}{528}{166}{61}{colmamama}
+\BoxAt{498.6}{528.6}{164.8}{59.8}{colpppppp}
+\TextAt{581}{558.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{664}{528}{166}{61}{colmamama}
+\BoxAt{664.6}{528.6}{164.8}{59.8}{colpppppp}
+\TextAt{747}{558.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{830}{528}{166}{61}{colmamama}
+\BoxAt{830.6}{528.6}{164.8}{59.8}{colpppppp}
+\TextAt{913}{558.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{996}{528}{224}{61}{colmamama}
+\BoxAt{996.6}{528.6}{222.8}{59.8}{colpppppp}
+\TextAt{1108}{558.5}{center}{center}{8.55}{10}{colaaaaaa}{3/3}{}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{68 chegadas em 72 missões individuais, distribuídas em 24 ensaios.}{}
+\EndSlide\end{frame}
+
+% Slide 20
+\begin{frame}[plain]\BeginSlide
+\BoxAt{0}{0}{1280}{720}{colpppppp}
+\TextAt{58}{70}{west}{left}{17.442}{20.4}{colaaaaaa}{Apoio \SemSymbol{B7}{\ensuremath{\cdot}} referências}{\bfseries}
+\BoxAt{62}{175}{1156}{2}{colnbnbnb}
+\TextAt{63}{221}{west}{left}{9.234}{10.8}{colaaaaaa}{Verlab/UFMG \SemSymbol{B7}{\ensuremath{\cdot}} Aulas 4--5, 13, 16 e 18 de Robótica Móvel}{}
+\BoxAt{62}{272}{1156}{2}{colnbnbnb}
+\TextAt{63}{318}{west}{left}{9.234}{10.8}{colaaaaaa}{Tranzatto et al. (2022) \SemSymbol{B7}{\ensuremath{\cdot}} CERBERUS no desafio subterrâneo da DARPA}{}
+\BoxAt{62}{369}{1156}{2}{colnbnbnb}
+\TextAt{63}{415}{west}{left}{9.234}{10.8}{colaaaaaa}{Hart, Nilsson e Raphael (1968) \SemSymbol{B7}{\ensuremath{\cdot}} A*     /     Yamauchi (1997) \SemSymbol{B7}{\ensuremath{\cdot}} Fronteiras}{}
+\BoxAt{62}{466}{1156}{2}{colnbnbnb}
+\TextAt{63}{512}{west}{left}{9.234}{10.8}{colaaaaaa}{Hornung et al. (2013) \SemSymbol{B7}{\ensuremath{\cdot}} Ocupação 3D     /     Vizzo et al. (2021) \SemSymbol{B7}{\ensuremath{\cdot}} Erro de superfície}{}
+\BoxAt{60}{642}{1160}{2}{colmcmcmc}
+\TextAt{60}{677}{west}{left}{7.524}{8.8}{colaaaaaa}{O roteiro inclui as referências completas. Os registros de voo acompanham o projeto.}{}
+\EndSlide\end{frame}
+\end{document}

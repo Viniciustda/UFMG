@@ -27,3 +27,16 @@ desktop.ini
 # Private projects: kept on my computer, not published yet.
 # To publish one, delete its line below, then commit and push the folder.
 /RSF - Redes Sem Fio/Projeto - MDPSPR/
+
+# Not published: assignment statements written by the instructors,
+# report drafts in Word and large raw simulation data.
+/RM - Robótica Móvel/TP 1/TP1.pdf
+/RM - Robótica Móvel/TP 1/README
+/RM - Robótica Móvel/TP 2/TP2.pdf
+/RM - Robótica Móvel/TP 3/TP3.pdf
+/RM - Robótica Móvel/TP 3/*.docx
+/RM - Robótica Móvel/TP 3/resultados/*/dados.npz
+/PSR - Projeto de Sistemas Robóticos/TP2/SX1308-datasheet.pdf
+/PSR - Projeto de Sistemas Robóticos/TP3/Aula13_TCRT5000_roteiro.*
+/RM - Robótica Móvel/TP 1/AUTHORS.txt
+/EI - Empreendimentos em Informática/KdVan/.claude/
